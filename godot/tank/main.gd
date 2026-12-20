@@ -28,6 +28,7 @@ var markers := {}
 var lighting: Node                         # tank/lighting.gd: the day/dusk/night cycle
 var world: Node                            # fish/world.gd: what the fish share (Phase 5)
 var _glow_seen := {}
+const BUBBLES_DB := 6.0                          # the bubbling water's level (the recording is quiet)
 
 func _ready() -> void:
 	# the random seed: fixed for test runs (so they repeat), new each time the screensaver shows
@@ -35,7 +36,7 @@ func _ready() -> void:
 	var sargs := OS.get_cmdline_user_args()
 	var si := sargs.find("--seed")
 	if si >= 0 and si + 1 < sargs.size(): rng.seed = int(sargs[si + 1])
-	elif "--config" in sargs: rng.randomize()
+	elif "--config" in sargs or OS.has_feature("android"): rng.randomize()
 	else: rng.seed = 5
 	seed(rng.seed)
 	var info := "display=%s renderer=%s adapter=%s api=%s" % [
@@ -77,6 +78,22 @@ func _ready() -> void:
 	shark_mode.set_script(load("res://app/shark_mode.gd"))
 	add_child(shark_mode)
 	shark_mode.setup(self, world)
+	if bool(preload("res://app/config.gd").active().bubbles_sound):   # the bubbling water (user 2026-12-20: water.wav, water2.wav)
+		var bub := AudioStreamPlayer.new()
+		bub.name = "Bubbles"
+		var which := String(preload("res://app/config.gd").active().water_sound)
+		if not which in ["water", "water2", "water3"]: which = "water2"
+		var st: AudioStreamOggVorbis = load("res://audio/%s.ogg" % which)
+		st.loop = true
+		bub.stream = st
+		bub.volume_db = BUBBLES_DB
+		add_child(bub)
+		bub.play(randf() * st.get_length())          # (from anywhere in the loop, so no two showings start alike)
+	if phone:                                      # tap the tank: the settings panel
+		var ps := CanvasLayer.new()
+		ps.name = "PhoneSettings"
+		ps.set_script(load("res://app/phone_settings.gd"))
+		add_child(ps)
 	if "--prof-split" in args: _prof_split()
 	if "--prof-gpu" in args: _prof_gpu()
 	var ti := args.find("--time-scale")             # debug: run the tank faster
@@ -582,7 +599,7 @@ func _glass() -> void:
 	# reflection), so they show the reef again, dimly (user 2026-12-18, reflection.png). Drawn
 	# opaque so the screen-space reflections land on them (desktop; the phone sees dark glass).
 	var mirrors: Node = null
-	if not phone and RenderingServer.get_current_rendering_method() != "gl_compatibility" and not "--no-mirrors" in OS.get_cmdline_user_args():   # (--no-mirrors: debug)
+	if bool(preload("res://app/config.gd").active().reflections) and RenderingServer.get_current_rendering_method() != "gl_compatibility" and not "--no-mirrors" in OS.get_cmdline_user_args():   # (--no-mirrors: debug; the phone too since 2026-12-19, smaller)
 		mirrors = Node.new()
 		mirrors.name = "Mirrors"
 		mirrors.set_script(load("res://tank/mirrors.gd"))
@@ -1196,7 +1213,7 @@ func _water() -> void:
 	stone.position = AIR_STONE + Vector3(0, 0.006, 0)
 	add_child(stone)
 	var bub := GPUParticles3D.new()
-	bub.amount = 160
+	bub.amount = 272                           # (160 until the user asked for 70% more, 2026-12-20)
 	bub.lifetime = 3.6
 	bub.preprocess = 4.0
 	var pm := ParticleProcessMaterial.new()

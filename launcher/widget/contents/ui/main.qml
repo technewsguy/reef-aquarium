@@ -235,6 +235,21 @@ PlasmoidItem {
                 checked: !!root.cfg.keep_awake
                 onToggled: root.set("keep_awake", checked)
             }
+            RowLayout {
+                PlasmaComponents.CheckBox {
+                    id: soundBox
+                    text: i18n("Bubbling water sound")
+                    checked: root.cfg.bubbles_sound !== false
+                    onToggled: root.set("bubbles_sound", checked)
+                }
+                PlasmaComponents.ComboBox {
+                    enabled: soundBox.checked
+                    model: [i18n("Water 1"), i18n("Water 2"), i18n("Water 3")]
+                    readonly property var names: ["water", "water2", "water3"]
+                    currentIndex: Math.max(0, names.indexOf(root.cfg.water_sound || "water2"))
+                    onActivated: root.set("water_sound", names[currentIndex])
+                }
+            }
 
             Kirigami.Heading { level: 4; text: i18n("Fish"); Layout.topMargin: Kirigami.Units.largeSpacing }
             GridLayout {                       // two fish to a row

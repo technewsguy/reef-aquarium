@@ -38,7 +38,7 @@ func _ready() -> void:
 	if i >= 0 and i + 1 < args.size(): jitter_secs = float(args[i + 1])
 	i = args.find("--startle")
 	if i >= 0 and i + 1 < args.size(): _startle_t = float(args[i + 1])
-	_crng.seed = 11 if not "--config" in args or "--seed" in args else randi()   # (main.gd seeds randi)
+	_crng.seed = 11 if not ("--config" in args or OS.has_feature("android")) or "--seed" in args else randi()   # (main.gd seeds randi)
 	i = args.find("--chase")
 	if i >= 0 and i + 1 < args.size(): _chase_in = float(args[i + 1])
 	i = args.find("--spook")

@@ -14,3 +14,7 @@
   ```
   ffmpeg -i chomp.wav -af "atrim=start=0.60:end=0.86,asetpts=N/SR/TB,highpass=f=30,afade=t=in:d=0.003,afade=t=out:st=0.18:d=0.08,aresample=48000,volume=-1dB" -ac 2 chomp.wav
   ```
+- `water.ogg`, `water2.ogg`, `water3.ogg`: the bubbling-water sounds, from the user's own recordings
+  `~/water.wav` (60.4 s), `~/water2.wav` (60.3 s, +3.6 dB) and `~/water3.wav` (60.4 s, +0.6 dB), given
+  2026-12-20, levelled to match, 44.1 kHz stereo;
+  the last 2 s of each cross-faded into its start so it loops seamlessly, Vorbis q5.

@@ -55,6 +55,21 @@ static func coral_glow(root: Node, seen: Dictionary) -> Array[BaseMaterial3D]:
 				continue
 			seen[mat] = true
 			var sm: StandardMaterial3D = mat
+			if sm.vertex_color_use_as_albedo and sm.albedo_texture == null:
+				# (emission can't take the vertex colours: it glowed a flat grey, so at dawn and dusk
+				# these corals turned white, user 2026-12-19; an unshaded added pass in their colours)
+				var g := StandardMaterial3D.new()
+				g.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				g.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+				g.vertex_color_use_as_albedo = true
+				g.vertex_color_is_srgb = sm.vertex_color_is_srgb
+				g.cull_mode = sm.cull_mode
+				g.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+				g.albedo_color = Color(0.1, 0.1, 0.1)
+				g.set_meta("glow_pass", true)
+				sm.next_pass = g
+				out.append(g)
+				continue
 			sm.emission_enabled = true
 			sm.emission = Color(0.55, 0.55, 0.55)
 			if sm.albedo_texture:

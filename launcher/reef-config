@@ -17,9 +17,10 @@ FISH = {"green_chromis": (14, 30), "yellow_tang": (1, 10), "blue_tang": (1, 10),
         "mandarin_dragonet": (1, 10), "cleaner_shrimp": (1, 3), "zebra_moray": (1, 1),
         "garden_eel": (6, 10), "starfish": (1, 10)}
 CHOICES = {"multi_monitor": ("span", "mirror", "primary"),
-           "lighting": ("clock", "day", "blue", "night", "cycle")}
+           "lighting": ("clock", "day", "blue", "night", "cycle"),
+           "water_sound": ("water", "water2", "water3")}
 DEFAULTS = {"timeout": 300, "multi_monitor": "span", "keep_awake": False, "max_fps": 0,
-            "skip_steamvr": True, "lighting": "clock", **{k: v[0] for k, v in FISH.items()}}
+            "skip_steamvr": True, "lighting": "clock", "reflections": True, "bubbles_sound": True, "water_sound": "water2", **{k: v[0] for k, v in FISH.items()}}
 
 
 def parse(v):

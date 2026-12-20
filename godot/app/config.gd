@@ -12,6 +12,9 @@ const DEFAULTS := {
 	"max_fps": 0,                # 0 = the screen's rate; on battery it drops to 30
 	"skip_steamvr": true,        # the launcher: don't start while SteamVR runs
 	"lighting": "clock",         # clock: follows the time of day; day; blue; night; cycle: a day in 24 minutes
+	"reflections": true,         # the back and end glass mirror the reef (the phone: smaller, for speed)
+	"bubbles_sound": true,       # the tank's bubbling water, on a loop
+	"water_sound": "water2",     # which: water, water2 or water3 (audio/<name>.ogg)
 	# fish (how many of each)
 	"green_chromis": 14,
 	"yellow_tang": 1,
@@ -32,12 +35,18 @@ const MOST := {"green_chromis": 30, "yellow_tang": 10, "blue_tang": 10, "ocellar
 
 ## what the tank uses: the settings with --config, the defaults without
 static func active() -> Dictionary:
-	var c := load_config() if "--config" in OS.get_cmdline_user_args() else DEFAULTS.duplicate()
+	var c := load_config() if uses_config() else DEFAULTS.duplicate()
 	for k in MOST:
 		c[k] = clampi(int(c[k]), 0, MOST[k])
 	return c
 
+## the settings apply: the screensaver (`reef` passes --config) and the phone app (its settings panel)
+static func uses_config() -> bool:
+	return "--config" in OS.get_cmdline_user_args() or OS.has_feature("android")
+
 static func path() -> String:
+	if OS.has_feature("android"):                    # (the app's own storage, set by its settings panel)
+		return "user://reef.toml"
 	if OS.get_environment("REEF_CONFIG") != "":          # tests: another settings file
 		return OS.get_environment("REEF_CONFIG")
 	return PATH.replace("~", OS.get_environment("HOME"))
@@ -68,3 +77,15 @@ static func load_config() -> Dictionary:
 			c[k] = v.to_float()
 	return c
 
+
+## write the settings (the phone's settings panel; the desktop keeps its hand-edited reef.toml)
+static func save_config(c: Dictionary) -> void:
+	var f := FileAccess.open(path(), FileAccess.WRITE)
+	if f == null:
+		push_error("settings: can't write " + path()); return
+	f.store_line("# Reef aquarium settings (written by the app's settings panel)")
+	for k in DEFAULTS:
+		var v = c.get(k, DEFAULTS[k])
+		if v is String: f.store_line('%s = "%s"' % [k, v])
+		elif v is bool: f.store_line("%s = %s" % [k, "true" if v else "false"])
+		else: f.store_line("%s = %s" % [k, str(v)])

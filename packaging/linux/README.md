@@ -10,6 +10,7 @@ and starfish on the glass. Move the mouse or press a key to close it.
 
 - **Lighting that follows the clock**: day, dusk and dawn blues, and moonlit nights (or pick one).
 - **Fish that behave like fish**: schooling, hiding, cleaning stations, burrows, chases.
+- **Bubbling water**: the sound of the air stone, three recordings to choose from (or off).
 - **System tray widget**: idle time, how many of each animal (up to 10), lighting, two-screen
   span or mirror, and Start / Quit.
 - **Easter egg**: pick up a game controller while the tank is showing and waggle a stick...

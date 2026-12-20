@@ -6,6 +6,9 @@ keep_awake = false          # true: hold off Plasma's screen-off and lock while 
 max_fps = 0                 # 0: the screen's rate (on battery it drops to 30)
 skip_steamvr = true         # don't start while SteamVR runs (not in the settings window)
 lighting = "clock"          # clock: follows the time of day; day; blue (dawn/dusk); night; cycle: a day in 24 minutes
+reflections = true          # the back and end glass mirror the reef
+bubbles_sound = true        # the sound of bubbling water
+water_sound = "water2"      # which recording: water, water2 or water3
 
 [fish]                      # how many of each
 green_chromis = 14          # the school, 0-30

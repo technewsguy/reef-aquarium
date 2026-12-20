@@ -3,11 +3,14 @@ extends Node
 ## seen at a slant mirrors almost everything, so the ends show the reef again; the back a little).
 ## Each pane has a camera mirrored through its plane, drawing into its own half-size image, and the
 ## pane's shader (tank/mirror_glass.gdshader, tank/backdrop.gdshader) shows that image where the
-## pane is on screen. A pane's mirror is drawn only while the pane is in view. Desktop only.
+## pane is on screen. A pane's mirror is drawn only while the pane is in view. The phone too, smaller.
 
 const LAYER0 := 17                            # the panes' own render layers (18, 19, ...): each mirror skips its own
 const SCALE := 0.5                            # the mirror images' size, of the screen's
+const PHONE_SCALE := 0.25                     # (the phone: its GPU is the limit; at 50% 3D this is half its picture)
 
+var _turn := 0
+var _visible := 0
 var panes: Array = []                         # {plane, mat, vp, cam, corners}
 var env: Environment                          # the mirrors' own: the same water, no glow, no SSAO
 var main_env: Environment
@@ -33,6 +36,8 @@ func add(plane: Plane, mat: ShaderMaterial, corners: Array, mesh_node: VisualIns
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	vp.msaa_3d = Viewport.MSAA_DISABLED
 	vp.positional_shadow_atlas_size = 0
+	if OS.get_name() == "Android":           # (the phone: coarser models in the small, blurred mirror pictures)
+		vp.mesh_lod_threshold = 12.0
 	add_child(vp)
 	var cam := Camera3D.new()
 	cam.cull_mask = 0xFFFFF & ~layer
@@ -44,11 +49,24 @@ func add(plane: Plane, mat: ShaderMaterial, corners: Array, mesh_node: VisualIns
 func _process(_delta: float) -> void:
 	var main_cam := get_viewport().get_camera_3d()
 	var xr := get_viewport().use_xr
-	var size := Vector2i((get_viewport().get_visible_rect().size * SCALE).round())
+	var size := Vector2i((get_viewport().get_visible_rect().size * (PHONE_SCALE if OS.has_feature("android") else SCALE)).round())
+	var phone := OS.get_name() == "Android"
+	_turn += 1
+	var shown := 0
+	if phone:                                 # (how many panes are in view: the phone draws one a frame)
+		_visible = 0
+		for p in panes:
+			if main_cam != null and _in_view(main_cam, p.corners): _visible += 1
 	for p in panes:
 		var vp: SubViewport = p.vp
 		var on := main_cam != null and not xr and _in_view(main_cam, p.corners)
-		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
+		# (the phone: the panes in view take turns, one drawn a frame, the rest keep their last picture)
+		var draw := on and (not phone or shown == _turn % maxi(1, _visible))
+		if on: shown += 1
+		if phone:
+			vp.render_target_update_mode = SubViewport.UPDATE_ONCE if draw else SubViewport.UPDATE_DISABLED
+		else:
+			vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 		p.mat.set_shader_parameter("mirror_on", 1.0 if on else 0.0)
 		if not on:
 			continue

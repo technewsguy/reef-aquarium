@@ -46,6 +46,7 @@ var mirrors: Node                              # tank/mirrors.gd (desktop)
 var surface: ShaderMaterial                    # the water's surface (unshaded: tinted here)
 var shafts: Array[ShaderMaterial] = []
 var shaft_base: Array[float] = []
+const GLOW_PASS := 0.6                         # the vertex-coloured corals' glow, against fluo
 var glowing: Array[BaseMaterial3D] = []       # coral materials that fluoresce
 var tentacles: Array[ShaderMaterial] = []     # anemone and torch tentacles (tip glow)
 var hold_hour := NAN
@@ -130,6 +131,9 @@ func _process(delta: float) -> void:
 	if surface:
 		surface.set_shader_parameter("light", L.surface)
 	for m in glowing:
-		m.emission_energy_multiplier = L.fluo
+		if m.has_meta("glow_pass"):           # (vertex-coloured corals: an added pass in their own colours)
+			m.albedo_color = Color(1, 1, 1) * L.fluo * GLOW_PASS
+		else:
+			m.emission_energy_multiplier = L.fluo
 	for m in tentacles:
 		m.set_shader_parameter("tip_glow", 0.10 + 0.5 * L.fluo)
