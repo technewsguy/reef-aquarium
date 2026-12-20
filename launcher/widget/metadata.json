@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Id": "reef.aquarium.screensaver",
+        "Name": "Reef Aquarium",
+        "Description": "Settings for the reef aquarium screensaver",
+        "Icon": "preferences-desktop-screensaver",
+        "Category": "Utilities",
+        "License": "MIT",
+        "Version": "1.0.0",
+        "EnabledByDefault": true,
+        "Authors": [ { "Name": "reef" } ]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "ApplicationStatus"
+}

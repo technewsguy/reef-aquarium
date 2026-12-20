@@ -1,0 +1,15 @@
+#!/bin/sh
+# Run the reef tank (packaged build). `reef --screensaver` is what the idle launcher starts;
+# `reef` alone opens it in a window; `reef --quit` closes a running tank. REEF_BIN is the exported game (install.sh fills it in).
+BIN="${REEF_BIN:-@REEF_BIN@}"
+if [ "${1:-}" = "--quit" ]; then
+	pkill -TERM -f -- "^$BIN -- --config" || exit 0
+	# (Godot's shutdown can hang: if it is still there after 3 s, it is ended)
+	for _ in 1 2 3 4 5 6; do
+		pgrep -f -- "^$BIN -- --config" >/dev/null || exit 0
+		sleep 0.5
+	done
+	pkill -KILL -f -- "^$BIN -- --config" || true
+	exit 0
+fi
+exec "$BIN" -- --config "$@"

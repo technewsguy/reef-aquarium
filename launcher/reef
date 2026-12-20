@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run the reef tank. `reef --screensaver` is what the idle launcher starts; `reef` alone opens it
+# in a window; `reef --quit` closes a running tank. REEF_DIR is the Godot project; GODOT the engine (an exported build can replace both).
+REEF_DIR="${REEF_DIR:-@REEF_DIR@}"
+GODOT="${GODOT:-@GODOT@}"
+# `reef --quit` closes any tank that is running (the tray menu's Quit uses it)
+if [ "${1:-}" = "--quit" ]; then
+	pkill -TERM -f -- "^$GODOT --path $REEF_DIR -- --config" || exit 0
+	# (Godot's shutdown can hang: if it is still there after 3 s, it is ended)
+	for _ in 1 2 3 4 5 6; do
+		pgrep -f -- "^$GODOT --path $REEF_DIR -- --config" >/dev/null || exit 0
+		sleep 0.5
+	done
+	pkill -KILL -f -- "^$GODOT --path $REEF_DIR -- --config" || true
+	exit 0
+fi
+exec "$GODOT" --path "$REEF_DIR" -- --config "$@"

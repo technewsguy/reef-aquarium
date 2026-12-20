@@ -1,0 +1,29 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Reef"
+config/description="Real-time 3D reef aquarium screensaver"
+run/main_scene="res://tank/main.tscn"
+config/icon="res://icon.png"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+display_server/driver.linuxbsd="wayland"
+window/handheld/orientation=4
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+rendering_device/fallback_to_opengl3=true
+
+[xr]
+
+shaders/enabled=true

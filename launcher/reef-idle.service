@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the reef aquarium when the desktop is idle
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/reef-idle
+Environment=PATH=%h/.local/bin:/usr/bin
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

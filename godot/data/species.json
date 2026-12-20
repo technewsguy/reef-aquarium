@@ -1,0 +1,550 @@
+{
+ "ocellaris_clownfish": {
+  "common": "Ocellaris clownfish",
+  "kind": "fish",
+  "count": 2,
+  "length_cm": 8,
+  "behavior": {
+   "archetype": "anemone_dweller",
+   "home": "anemone",
+   "home_radius_cm": 30,
+   "cruise_speed": 1.5,
+   "burst_speed": 6,
+   "turn_rate": 240,
+   "tail_beat_per_bl": 1.4,
+   "accel": 6,
+   "depth": [
+    0.03,
+    0.3
+   ],
+   "states": {
+    "home": {
+     "weight": 4,
+     "night_weight": 0.3,
+     "time": [
+      4,
+      10
+     ]
+    },
+    "nestle": {
+     "weight": 3,
+     "night_weight": 8,
+     "time": [
+      4,
+      12
+     ]
+    },
+    "dart": {
+     "weight": 1,
+     "night_weight": 0,
+     "time": [
+      1,
+      2
+     ]
+    }
+   },
+   "signature": [
+    "nestle_in_tentacles",
+    "pair_stays_close",
+    "short_bursts"
+   ]
+  }
+ },
+ "yellow_tang": {
+  "common": "Yellow tang",
+  "kind": "fish",
+  "count": 1,
+  "length_cm": 18,
+  "behavior": {
+   "archetype": "grazer_cruiser",
+   "home": "open_water_and_rock",
+   "cruise_speed": 0.8,
+   "burst_speed": 4,
+   "turn_rate": 120,
+   "accel": 1.5,
+   "bend": 0.55,
+   "depth": [
+    0.15,
+    0.62
+   ],
+   "states": {
+    "cruise": {
+     "weight": 3,
+     "night_weight": 0.3,
+     "time": [
+      8,
+      20
+     ]
+    },
+    "wander": {
+     "weight": 2,
+     "night_weight": 0.5,
+     "time": [
+      5,
+      12
+     ]
+    },
+    "graze": {
+     "weight": 3,
+     "night_weight": 0,
+     "time": [
+      5,
+      12
+     ]
+    },
+    "hover": {
+     "weight": 1,
+     "night_weight": 0.5,
+     "time": [
+      2,
+      5
+     ]
+    },
+    "rest": {
+     "weight": 0,
+     "night_weight": 6,
+     "time": [
+      30,
+      90
+     ]
+    },
+    "visit": {
+     "weight": 1,
+     "night_weight": 0,
+     "time": [
+      8,
+      14
+     ]
+    }
+   },
+   "locomotion": "pectoral",
+   "signature": [
+    "peck_algae_on_rock",
+    "slow_laps"
+   ]
+  }
+ },
+ "blue_tang": {
+  "common": "Blue tang",
+  "kind": "fish",
+  "count": 1,
+  "length_cm": 20,
+  "behavior": {
+   "archetype": "active_cruiser",
+   "home": "open_water_upper",
+   "cruise_speed": 1.2,
+   "burst_speed": 5,
+   "turn_rate": 150,
+   "accel": 2.5,
+   "bend": 0.55,
+   "depth": [
+    0.32,
+    0.64
+   ],
+   "states": {
+    "cruise": {
+     "weight": 5,
+     "night_weight": 0.2,
+     "time": [
+      10,
+      25
+     ]
+    },
+    "wander": {
+     "weight": 2,
+     "night_weight": 0.3,
+     "time": [
+      4,
+      10
+     ]
+    },
+    "hover": {
+     "weight": 1,
+     "night_weight": 0.5,
+     "time": [
+      2,
+      4
+     ]
+    },
+    "rest": {
+     "weight": 0,
+     "night_weight": 6,
+     "time": [
+      30,
+      90
+     ]
+    },
+    "visit": {
+     "weight": 0.6,
+     "night_weight": 0,
+     "time": [
+      8,
+      14
+     ]
+    }
+   },
+   "locomotion": "pectoral",
+   "signature": [
+    "rest_in_crevice_at_night"
+   ]
+  }
+ },
+ "ocellaris_clownfish_alt": {
+  "common": "Clownfish, black-and-white (\"Picasso\"-style) pattern",
+  "kind": "variant of ocellaris_clownfish",
+  "behavior": {}
+ },
+ "royal_gramma": {
+  "common": "Royal gramma",
+  "kind": "fish",
+  "count": 1,
+  "length_cm": 7,
+  "behavior": {
+   "archetype": "ledge_hoverer",
+   "home": "overhang",
+   "home_radius_cm": 30,
+   "cruise_speed": 0.8,
+   "burst_speed": 6,
+   "accel": 6,
+   "depth": [
+    0.04,
+    0.4
+   ],
+   "belly_to_rock": true,
+   "states": {
+    "home": {
+     "weight": 4,
+     "night_weight": 0.5,
+     "time": [
+      4,
+      10
+     ]
+    },
+    "wander": {
+     "weight": 2,
+     "night_weight": 0,
+     "time": [
+      5,
+      12
+     ]
+    },
+    "graze": {
+     "weight": 1,
+     "night_weight": 0,
+     "time": [
+      5,
+      10
+     ]
+    },
+    "dart": {
+     "weight": 1,
+     "night_weight": 0,
+     "time": [
+      1,
+      2
+     ]
+    },
+    "rest": {
+     "weight": 0,
+     "night_weight": 6,
+     "time": [
+      30,
+      90
+     ]
+    },
+    "visit": {
+     "weight": 1,
+     "night_weight": 0,
+     "time": [
+      6,
+      12
+     ]
+    }
+   },
+   "turn_rate": 260,
+   "signature": [
+    "belly_to_rock",
+    "upside_down_under_ledge",
+    "dart_into_hole"
+   ]
+  }
+ },
+ "mandarin_dragonet": {
+  "common": "Mandarin dragonet",
+  "kind": "fish",
+  "count": 1,
+  "length_cm": 6,
+  "behavior": {
+   "archetype": "bottom_hopper",
+   "home": "rock_and_sand_bottom",
+   "cruise_speed": 0.4,
+   "burst_speed": 2,
+   "accel": 2,
+   "depth": [
+    0.008,
+    0.1
+   ],
+   "home_radius_cm": 40,
+   "states": {
+    "pick": {
+     "weight": 6,
+     "night_weight": 0.3,
+     "time": [
+      6,
+      20
+     ]
+    },
+    "hover": {
+     "weight": 1,
+     "night_weight": 0.5,
+     "time": [
+      2,
+      5
+     ]
+    },
+    "rest": {
+     "weight": 0,
+     "night_weight": 6,
+     "time": [
+      60,
+      120
+     ]
+    }
+   },
+   "turn_rate": 180,
+   "locomotion": "pectoral",
+   "signature": [
+    "hover_and_hop",
+    "pick_at_surface"
+   ]
+  }
+ },
+ "firefish_goby": {
+  "common": "Firefish goby",
+  "kind": "fish",
+  "count": 2,
+  "length_cm": 7,
+  "behavior": {
+   "archetype": "burrow_hoverer",
+   "home": "sand_burrow",
+   "home_radius_cm": 18,
+   "level_deg": 14,
+   "max_pitch_deg": 8,
+   "hover_pitch_deg": 12,
+   "dorsal_flag": true,
+   "cruise_speed": 0.8,
+   "burst_speed": 9,
+   "accel": 3,
+   "depth": [
+    0.03,
+    0.16
+   ],
+   "states": {
+    "home": {
+     "weight": 6,
+     "night_weight": 0.3,
+     "time": [
+      8,
+      20
+     ]
+    },
+    "wander": {
+     "weight": 1.2,
+     "night_weight": 0,
+     "time": [
+      5,
+      10
+     ]
+    },
+    "burrow": {
+     "weight": 0.35,
+     "night_weight": 10,
+     "time": [
+      6,
+      16
+     ]
+    }
+   },
+   "turn_rate": 200,
+   "signature": [
+    "hover_into_current",
+    "head_raised",
+    "flick_dorsal",
+    "snap_plankton",
+    "back_into_burrow",
+    "peek_out",
+    "chase_off_rivals"
+   ]
+  }
+ },
+ "green_chromis": {
+  "common": "Green chromis",
+  "kind": "fish",
+  "count": 14,
+  "length_cm": 7,
+  "behavior": {
+   "archetype": "schooler",
+   "home": "mid_water",
+   "cruise_speed": 1.5,
+   "burst_speed": 6,
+   "turn_rate": 200,
+   "accel": 3,
+   "depth": [
+    0.25,
+    0.58
+   ],
+   "school": {
+    "separation_cm": 6,
+    "cohesion": 1.0,
+    "alignment": 1.0,
+    "neighbour_cm": 18,
+    "goal_time": [
+     8,
+     18
+    ]
+   },
+   "signature": [
+    "split_and_reform_around_rock",
+    "startle_spreads"
+   ]
+  }
+ },
+ "cleaner_shrimp": {
+  "common": "Skunk cleaner shrimp",
+  "kind": "invertebrate",
+  "count": 1,
+  "length_cm": 5,
+  "behavior": {
+   "archetype": "walker",
+   "home": "rock_face_near_cave",
+   "walk_speed": 0.3,
+   "home_radius_cm": 12,
+   "states": {
+    "idle": {
+     "weight": 4,
+     "night_weight": 6,
+     "time": [
+      4,
+      12
+     ]
+    },
+    "walk": {
+     "weight": 2,
+     "night_weight": 0.5,
+     "time": [
+      3,
+      8
+     ]
+    },
+    "clean": {
+     "weight": 1,
+     "night_weight": 0.2,
+     "time": [
+      3,
+      6
+     ]
+    },
+    "station": {
+     "weight": 4,
+     "night_weight": 1,
+     "time": [
+      30,
+      80
+     ]
+    }
+   },
+   "signature": [
+    "wave_antennae",
+    "rock_side_to_side",
+    "cleaning_station_on_arch"
+   ]
+  }
+ },
+ "zebra_moray": {
+  "common": "Zebra moray",
+  "kind": "eel",
+  "count": 1,
+  "length_cm": 70,
+  "behavior": {
+   "archetype": "cave_dweller",
+   "home": "cave",
+   "states": {
+    "lurk": {
+     "weight": 5,
+     "time": [
+      12,
+      40
+     ]
+    },
+    "retreat": {
+     "weight": 1,
+     "time": [
+      5,
+      15
+     ]
+    },
+    "trip": {
+     "weight": 0.12,
+     "night_weight": 0.6,
+     "time": [
+      30,
+      60
+     ]
+    }
+   },
+   "signature": [
+    "head_out_breathing",
+    "sometimes_retreats",
+    "rarely_leaves_for_short_loop"
+   ]
+  }
+ },
+ "garden_eel": {
+  "common": "Spotted garden eel",
+  "kind": "fish",
+  "count": 6,
+  "length_cm": 36,
+  "behavior": {
+   "archetype": "burrow_colony",
+   "home": "the sand cleared in front of the right-hand pile (user, 2026-12-14)",
+   "signature": [
+    "rise_from_burrow",
+    "lean_and_sway",
+    "jab_at_food",
+    "drop_when_fish_near",
+    "asleep_at_night"
+   ],
+   "notes": "faces toward the glass, each turned its own way; no two alike in size, lean or height out"
+  }
+ },
+ "starfish": {
+  "common": "Red-and-white netted sea star (Fromia-like)",
+  "kind": "invertebrate",
+  "count": 1,
+  "length_cm": 14,
+  "behavior": {
+   "archetype": "glass_crawler",
+   "home": "the glass, mostly the front pane (user 2026-12-18), now and then an end or the back",
+   "signature": [
+    "glides_slowly_arm_first",
+    "rests_a_while",
+    "arm_tips_lift_and_feel",
+    "turns_corners_between_panes"
+   ]
+  }
+ },
+ "blacktip_reef_shark": {
+  "common": "Blacktip reef shark (juvenile)",
+  "kind": "player",
+  "count": 0,
+  "length_cm": 60,
+  "behavior": {
+   "archetype": "player",
+   "cruise_speed": 0.45,
+   "burst_speed": 1.2,
+   "turn_rate": 80,
+   "tail_beat_per_bl": 0.9,
+   "bend": 0.45
+  }
+ }
+}

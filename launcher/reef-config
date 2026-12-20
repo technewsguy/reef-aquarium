@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Read or change the reef screensaver's settings (~/.config/reef/reef.toml) for the tray widget.
+
+  reef-config get              all settings as JSON (defaults for anything missing)
+  reef-config set KEY=VALUE..  change settings, keeping the file's comments and layout
+
+Only the known keys are accepted, each checked against its kind and range.
+"""
+import json
+import os
+import re
+import sys
+
+PATH = os.path.expanduser("~/.config/reef/reef.toml")
+FISH = {"green_chromis": (14, 30), "yellow_tang": (1, 10), "blue_tang": (1, 10),
+        "ocellaris_clownfish": (2, 10), "royal_gramma": (1, 10), "firefish_goby": (2, 10),
+        "mandarin_dragonet": (1, 10), "cleaner_shrimp": (1, 3), "zebra_moray": (1, 1),
+        "garden_eel": (6, 10), "starfish": (1, 10)}
+CHOICES = {"multi_monitor": ("span", "mirror", "primary"),
+           "lighting": ("clock", "day", "blue", "night", "cycle")}
+DEFAULTS = {"timeout": 300, "multi_monitor": "span", "keep_awake": False, "max_fps": 0,
+            "skip_steamvr": True, "lighting": "clock", **{k: v[0] for k, v in FISH.items()}}
+
+
+def parse(v):
+    v = v.strip()
+    if len(v) >= 2 and v[0] == v[-1] == '"':
+        return v[1:-1]
+    if v in ("true", "false"):
+        return v == "true"
+    try:
+        return int(v)
+    except ValueError:
+        try:
+            return float(v)
+        except ValueError:
+            return v
+
+
+def split_comment(rest):
+    """value part and comment part of what follows the '='"""
+    quotes = 0
+    for i, ch in enumerate(rest):
+        if ch == '"':
+            quotes += 1
+        elif ch == "#" and quotes % 2 == 0:
+            return rest[:i], rest[i:]
+    return rest, ""
+
+
+def load():
+    conf = dict(DEFAULTS)
+    try:
+        with open(PATH) as f:
+            for line in f:
+                key, sep, rest = line.partition("=")
+                key = key.strip()
+                if sep and key in DEFAULTS and not key.startswith("#"):
+                    conf[key] = parse(split_comment(rest)[0])
+    except OSError:
+        pass
+    return conf
+
+
+def check(key, raw):
+    if key not in DEFAULTS:
+        raise ValueError(f"unknown setting {key}")
+    v = parse(raw)
+    if key in FISH:
+        if v in (True, False): v = int(v)
+        if not isinstance(v, int) or not 0 <= v <= FISH[key][1]:
+            raise ValueError(f"{key}: 0-{FISH[key][1]}")
+    elif key in CHOICES:
+        if v not in CHOICES[key]:
+            raise ValueError(f"{key}: one of {', '.join(CHOICES[key])}")
+    elif isinstance(DEFAULTS[key], bool):
+        if not isinstance(v, bool):
+            raise ValueError(f"{key}: true or false")
+    elif not isinstance(v, int) or v < 0 or (key == "timeout" and v < 10):
+        raise ValueError(f"{key}: a whole number")
+    return v
+
+
+def fmt(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, str):
+        return f'"{v}"'
+    return str(v)
+
+
+def save(changes):
+    try:
+        with open(PATH) as f:
+            lines = f.read().split("\n")
+        if lines and lines[-1] == "":
+            lines.pop()
+    except OSError:
+        lines = []
+    seen = set()
+    for n, line in enumerate(lines):
+        raw_key, sep, rest = line.partition("=")
+        key = raw_key.strip()
+        if sep and key in changes and not line.lstrip().startswith("#"):
+            value, comment = split_comment(rest)
+            new = f"{key} = {fmt(changes[key])}"
+            if comment:
+                width = len(raw_key) + 1 + len(value)          # keep the comment's column
+                new = new.ljust(width) + comment if len(new) < width else new + "   " + comment
+            lines[n] = new
+            seen.add(key)
+    lines += [f"{k} = {fmt(v)}" for k, v in changes.items() if k not in seen]
+    os.makedirs(os.path.dirname(PATH), exist_ok=True)
+    tmp = PATH + ".new"
+    with open(tmp, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    os.replace(tmp, PATH)
+
+
+def main(argv):
+    if argv[:1] == ["get"]:
+        print(json.dumps(load()))
+        return 0
+    if argv[:1] == ["set"] and len(argv) > 1:
+        changes = {}
+        for a in argv[1:]:
+            key, sep, raw = a.partition("=")
+            if not sep or not re.fullmatch(r"[a-z_]+", key):
+                print(f"not KEY=VALUE: {a}", file=sys.stderr)
+                return 2
+            try:
+                changes[key] = check(key, raw)
+            except ValueError as e:
+                print(e, file=sys.stderr)
+                return 2
+        save(changes)
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

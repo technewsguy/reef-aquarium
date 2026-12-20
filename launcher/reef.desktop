@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Reef Aquarium
+GenericName=Aquarium screensaver
+Comment=Start the reef aquarium now, full screen (move the mouse or press a key to close it)
+Exec=@BIN@/reef --screensaver
+Icon=preferences-desktop-screensaver
+Terminal=false
+Categories=Game;Amusement;
+Keywords=screensaver;aquarium;reef;fish;

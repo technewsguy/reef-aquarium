@@ -1,0 +1,21 @@
+# Reef aquarium screensaver settings. Restart the launcher after changing timeout:
+#   systemctl --user restart reef-idle
+timeout = 300               # seconds idle before the tank appears; keep it shorter than Plasma's lock
+multi_monitor = "span"      # span: one wide tank across two side-by-side screens; mirror; primary
+keep_awake = false          # true: hold off Plasma's screen-off and lock while the tank runs
+max_fps = 0                 # 0: the screen's rate (on battery it drops to 30)
+skip_steamvr = true         # don't start while SteamVR runs (not in the settings window)
+lighting = "clock"          # clock: follows the time of day; day; blue (dawn/dusk); night; cycle: a day in 24 minutes
+
+[fish]                      # how many of each
+green_chromis = 14          # the school, 0-30
+yellow_tang = 1             # 0-10
+blue_tang = 1               # 0-10
+ocellaris_clownfish = 2     # 0-10, they live in the anemone
+royal_gramma = 1            # 0-10
+firefish_goby = 2           # 0-10
+mandarin_dragonet = 1       # 0-10
+cleaner_shrimp = 1          # 0-3, one per cleaning station
+zebra_moray = 1             # 0-1
+garden_eel = 6              # 0-10, a colony in the sand
+starfish = 1                # 0-10, they crawl on the glass
